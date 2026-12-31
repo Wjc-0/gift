@@ -36,13 +36,50 @@ h1{font:700 clamp(2rem,9vw,2.8rem)/1.1 var(--hand);margin:0 0 18px;text-wrap:bal
 .fall{z-index:0;position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0 80% 0;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+
+/* the mail that comes first */
+#mail{display:block;width:100%;background:none;border:0;padding:12vh 0 8vh;color:var(--mint);font:600 1rem var(--body);cursor:pointer;border-radius:24px}
+#mail:focus-visible{outline:2px solid var(--gold)}
+.env{display:block;position:relative;width:min(320px,100%);aspect-ratio:8/5;margin:0 auto 28px;perspective:900px;animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.env>span{position:absolute;display:block}
+.back{inset:0;background:#b9d8b4;border-radius:14px;box-shadow:0 0 36px #6fd08a99,0 18px 40px #0008}
+.note{left:7%;right:7%;top:8%;height:80%;background:var(--paper);border-radius:10px;color:#d9203f;font-size:3rem;padding-top:6%;transition:transform 1s .7s cubic-bezier(.3,1.3,.5,1)}
+.front{inset:0;background:linear-gradient(#e4f2df,#cfe8c9);border-radius:0 0 14px 14px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.front b{position:absolute;left:8px;right:8px;bottom:9%;font:700 clamp(1.15rem,5.6vw,1.5rem) var(--hand);color:var(--ink)}
+.flap{left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .7s .25s,z-index 0s .6s;z-index:2}
+.flap::before{content:"";position:absolute;inset:0;background:#a9cfa5;clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{left:50%;top:52%;width:64px;height:64px;margin:-32px;z-index:3;fill:#d9203f;filter:drop-shadow(0 0 8px #ff6b7f);animation:beat 1.2s infinite;transition:opacity .4s,scale .4s}
+.env>.seal{position:absolute}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
+#mail.opening .env{animation:none}
+#mail.opening .seal{scale:2.2;opacity:0}
+#mail.opening .flap{transform:rotateX(180deg);z-index:0}
+#mail.opening .note{transform:translateY(-62%)}
+#mail{transition:opacity .7s,transform .7s}
+#mail.gone{opacity:0;transform:scale(1.25)}
+#open:not([hidden]){animation:arrive 1.2s ease backwards}
+@keyframes arrive{from{opacity:0;transform:scale(.4)}}
+.heart{position:fixed;z-index:3;left:50%;top:40%;color:#ff5c77;pointer-events:none;text-shadow:0 0 10px #ff6b7f;animation:burst 1.8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}}
 </style>
 </head>
 <body>
 <canvas id="glow" aria-hidden="true"></canvas>
 <main>
   <div class="lights" id="lights" aria-hidden="true"></div>
-  <button id="open">
+  <button id="mail" aria-label="open the mail: by sony opens only by lisa">
+    <span class="env">
+      <span class="back"></span>
+      <span class="note">&#9829;</span>
+      <span class="front"><b>by sony opens only by lisa &lt;3</b></span>
+      <span class="flap"></span>
+      <svg class="seal" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C-6 14 6-2 16 9C26-2 38 14 16 28Z"/></svg>
+    </span>
+    tap the mail :3
+  </button>
+  <button id="open" hidden>
     <svg id="bud" viewBox="0 0 200 220" aria-hidden="true"></svg>
     tap the flower :3
   </button>
@@ -108,6 +145,17 @@ $('open').onclick=()=>{
   for(let i=0;i<22;i++){const e=document.createElement('div');e.className='fall';
     e.style.cssText=`left:${Math.random()*92}%;background:${['#d9203f','#a90f2a','#6fd08a'][i%3]};animation-duration:${7+Math.random()*7}s;animation-delay:${Math.random()*6}s`;
     document.body.appendChild(e);}
+};
+
+// open the mail, then show the flower
+$('mail').onclick=()=>{
+  const m=$('mail');m.disabled=true;m.classList.add('opening');
+  setTimeout(()=>{for(let i=0;i<28;i++){const h=document.createElement('div'),a=i/28*Math.PI*2,d=90+Math.random()*160;
+    h.className='heart';h.textContent='\u2665';
+    h.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;font-size:${14+Math.random()*22}px`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1900);}},900);
+  setTimeout(()=>m.classList.add('gone'),2100);
+  setTimeout(()=>{m.hidden=true;$('open').hidden=false},2800);
 };
 </script>
 
