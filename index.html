@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style>
+<title>This is our first celebrtate</title>
+<meta name="claude:search" content="A small animated greeting card in green with flowers. Tap the bud to make it bloom and read the message, with red roses and glowing leaves. A Christmas e-card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600&display=swap">
+<style>
+/* layout: one centred column; bud first, then the letter between flowers */
+:root{--bg:#0f2a20;--deep:#081a13;--leaf:#6fd08a;--mint:#cfe8c9;--paper:#f3f8ec;--ink:#173a29;--petal:#d9203f;--gold:#f2d27a;color-scheme:dark;
+--hand:'Caveat',cursive;--body:'Quicksand',system-ui,sans-serif}
+body{background:radial-gradient(circle at 50% 20%,var(--bg),var(--deep)) fixed var(--deep);color:var(--mint);font-family:var(--body);min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#glow{animation:pulse 3.5s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.65}}
+main{position:relative;z-index:1;max-width:31rem;margin:0 auto;padding-block:28px 60px;padding-left:max(30px,env(safe-area-inset-left,0px));padding-right:max(30px,env(safe-area-inset-right,0px));text-align:center}
+.lights{display:flex;justify-content:space-between;border-top:1px solid var(--leaf);margin-bottom:24px}
+.lights i{width:9px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:tw 2s infinite alternate}
+.lights i:nth-child(3n){background:var(--petal);box-shadow:0 0 10px var(--petal);animation-delay:.6s}
+.lights i:nth-child(3n+1){animation-delay:1.2s}
+@keyframes tw{to{opacity:.35}}
+#open{background:none;border:0;color:inherit;font:600 1rem var(--body);cursor:pointer;padding:8vh 0;width:100%;border-radius:24px}
+#open:focus-visible{outline:2px solid var(--gold)}
+#open svg{width:min(240px,70%);display:block;margin:0 auto 16px;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.bouquet{width:100%;max-width:360px;display:block;margin:0 auto -48px;filter:drop-shadow(0 0 10px #6fd08a66);position:relative}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}}
+.card{background:var(--paper);color:var(--ink);border-radius:28px;padding:54px 22px 30px;box-shadow:0 0 34px #6fd08a77,0 20px 50px #0007;outline:1px dashed var(--leaf);outline-offset:-10px}
+h1{font:700 clamp(2rem,9vw,2.8rem)/1.1 var(--hand);margin:0 0 18px;text-wrap:balance}
+.card p{font:600 clamp(1.45rem,6vw,1.75rem)/1.35 var(--hand);margin:0 0 14px;animation:up .9s ease backwards}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.fall{z-index:0;position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0 80% 0;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<canvas id="glow" aria-hidden="true"></canvas>
+<main>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <button id="open">
+    <svg id="bud" viewBox="0 0 200 220" aria-hidden="true"></svg>
+    tap the flower :3
+  </button>
+  <section id="letter" hidden>
+    <svg class="bouquet" id="bouquet" viewBox="0 0 360 230" aria-hidden="true"></svg>
+    <div class="card">
+      <h1>this is our first celebrtate between u and me i ant that to be special:3</h1>
+      <p style="animation-delay:.8s">i never made a gift before like that to be honest i know its simple i wish u like it:D</p>
+      <p style="animation-delay:1.8s">u r the coolest person i ever met not like others and sweet:&gt;</p>
+      <p style="animation-delay:2.8s">id like to spend that year and the night of the new year all with u :D</p>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('lights').innerHTML='<i></i>'.repeat(12);
+// a red rose: rings of petals around a curled centre
+function petals(n,dist,r,fill,turn){
+  let p='';for(let i=0;i<n;i++)p+=`<path transform="rotate(${turn+i*360/n})" d="M0 0C${-r} ${-dist*.3} ${-r} ${-dist-r*.5} 0 ${-dist-r*.35}C${r} ${-dist-r*.5} ${r} ${-dist*.3} 0 0Z" fill="${fill}" stroke="#ff6b7f" stroke-opacity=".45" stroke-width="1.2"/>`;
+  return p;
+}
+function rose(x,y,r,d){
+  return `<g transform="translate(${x} ${y}) scale(${r/50})"><g class="bloom" style="animation-delay:${d}s">`
+   +petals(5,34,30,'#8f0f26',0)+petals(5,25,25,'#b3132f',36)+petals(4,16,20,'#d11d3c',10)+petals(3,8,15,'#e42c4a',60)
+   +'<circle r="11" fill="#a90f2a"/><path d="M-7 1C-8-8 7-10 8-1S-3 10-4 2 3-5 4 1" fill="none" stroke="#ff8c9b" stroke-width="2" stroke-linecap="round"/></g></g>';
+}
+function leaf(x,y,len,a,fill){
+  return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${len*.25} ${-len*.45} ${len*.75} ${-len*.35} ${len} 0C${len*.75} ${len*.35} ${len*.25} ${len*.45} 0 0Z" fill="${fill}"/><path d="M0 0H${len*.85}" stroke="#bff5c8" stroke-opacity=".6"/></g>`;
+}
+$('bud').innerHTML='<path d="M100 215Q92 160 100 100" stroke="#4f9e66" stroke-width="7" fill="none" stroke-linecap="round"/>'
+ +leaf(97,175,68,-148,'#57b574')+leaf(98,158,68,-32,'#57b574')
+ +'<path d="M100 32C55 45 55 120 100 122C145 120 145 45 100 32Z" fill="#b3132f"/><path d="M68 68Q80 112 118 104Q138 80 126 56Q112 92 68 68Z" fill="#e42c4a"/><path d="M86 48Q108 40 116 62Q100 52 90 66" fill="none" stroke="#ff8c9b" stroke-width="3" stroke-linecap="round"/><path d="M66 82Q70 126 100 126Q130 126 134 82Q120 112 110 104L100 122L90 104Q80 112 66 82Z" fill="#3f8a57"/>';
+const R=[[85,115,32],[275,115,32],[132,68,37],[228,68,37],[180,112,47]];
+let s=R.map(([x,y])=>`<path d="M180 220Q${x} 190 ${x} ${y}" stroke="#3f8a57" stroke-width="5" fill="none"/>`).join('');
+[[180,75,58,-90],[105,120,62,-160],[255,120,62,-20],[120,165,58,175],[240,165,58,5],[155,75,55,-125],[205,75,55,-55],[165,165,50,155],[195,165,50,25]].forEach(a=>s+=leaf(...a,'#4fae6e'));
+$('bouquet').innerHTML=s+R.map((a,i)=>rose(...a,.1+i*.2)).join('');
+
+// glowing leaf vines framing the whole screen
+function drawLeaves(){
+  const c=$('glow'),g=c.getContext('2d'),w=innerWidth,h=innerHeight,q=devicePixelRatio||1;
+  c.width=w*q;c.height=h*q;g.scale(q,q);
+  const size=Math.max(22,Math.min(w/14,42));
+  function blade(x,y,a,l,col){
+    g.save();g.translate(x,y);g.rotate(a);g.shadowColor='#7dffa0';g.shadowBlur=14*q;g.fillStyle=col;
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(l*.25,-l*.45,l*.75,-l*.35,l,0);g.bezierCurveTo(l*.75,l*.35,l*.25,l*.45,0,0);g.fill();
+    g.shadowBlur=0;g.strokeStyle='#c8ffd488';g.beginPath();g.moveTo(0,0);g.lineTo(l*.85,0);g.stroke();g.restore();
+  }
+  for(const [edge,dir] of [[0,1],[w,-1]]){
+    const X=y=>edge+dir*(10+Math.sin(y/70)*8);
+    g.strokeStyle='#3f8a57';g.lineWidth=3;g.beginPath();
+    for(let y=0;y<=h;y+=8)g.lineTo(X(y),y);g.stroke();
+    for(let y=10,i=0;y<h;y+=size*.7,i++){
+      const tilt=i%2?.75:-.35;
+      blade(X(y),y,dir>0?tilt:Math.PI-tilt,size*(.8+(i%3)*.15),['#2f8f55','#46ad68','#68c884'][i%3]);
+    }
+  }
+  for(const [x,y,from] of [[0,h,-Math.PI/2],[w,h,Math.PI]])
+    for(let i=0;i<6;i++)blade(x,y,from+i*Math.PI/10,size*(2+(i%2)*.8),i%2?'#2f8f55':'#46ad68');
+}
+drawLeaves();addEventListener('resize',drawLeaves);
+$('open').onclick=()=>{
+  $('open').hidden=true;$('letter').hidden=false;
+  for(let i=0;i<22;i++){const e=document.createElement('div');e.className='fall';
+    e.style.cssText=`left:${Math.random()*92}%;background:${['#d9203f','#a90f2a','#6fd08a'][i%3]};animation-duration:${7+Math.random()*7}s;animation-delay:${Math.random()*6}s`;
+    document.body.appendChild(e);}
+};
+</script>
+
+</body>
+</html>
